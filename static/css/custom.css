@@ -1,0 +1,3 @@
+/* small tweaks to improve spacing on mobile */
+body { padding-bottom: 2rem; }
+.card { border-radius: 0.6rem; }

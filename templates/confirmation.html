@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-md-8 col-lg-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h4 class="card-title mb-2">Submission Confirmed</h4>
+        <dl class="row">
+          <dt class="col-4">Room</dt><dd class="col-8">{{ row['room_no'] }}</dd>
+          <dt class="col-4">Name</dt><dd class="col-8">{{ row['name'] }}</dd>
+          <dt class="col-4">Project</dt><dd class="col-8">{{ row['project'] }}</dd>
+          <dt class="col-4">Submitted at (UTC)</dt><dd class="col-8">{{ row['created_at'] }}</dd>
+        </dl>
+        <a class="btn btn-secondary" href="{{ url_for('index') }}">Submit another</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

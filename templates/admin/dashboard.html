@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-md-8">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h4 class="card-title">Admin Dashboard</h4>
+        <div class="mt-3 d-flex flex-column gap-2">
+          <a class="btn btn-outline-primary" href="{{ url_for('admin_change_password') }}">Change Password</a>
+          <a class="btn btn-outline-success" href="{{ url_for('admin_submissions') }}">See Details (User Submissions)</a>
+          <a class="btn btn-outline-danger" href="{{ url_for('admin_logout') }}">Logout</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

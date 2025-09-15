@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+  body {
+    background: url("{{ url_for('static', filename='images/d.jpg') }}") no-repeat center center fixed;
+    background-size: cover;
+  }
+  .logo {
+    display: block;
+    margin: 0 auto 20px auto;
+    max-width: 120px; /* adjust size */
+  }
+</style>
+
+<div class="row justify-content-center">
+  <div class="col-12 col-md-8 col-lg-6">
+    <div class="card shadow-sm">
+      <div class="card-body text-center">
+
+        <!-- 🔹 Logo at the top -->
+        <img src="{{ url_for('static', filename='images/sdf.jpeg') }}" alt="Logo" class="logo">
+
+        <h4 class="card-title mb-3"> 😔 Submit Your Complaints 😔 </h4>
+        <form method="post" action="{{ url_for('submit') }}">
+          <div class="mb-3">
+            <label class="form-label">Room Number</label>
+            <input class="form-control" name="room_no" required placeholder="e.g., 101">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Name</label>
+            <input class="form-control" name="name" required placeholder="Full name">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Complaints</label>
+            <select class="form-select" name="project" required>
+              <option value="">Choose...</option>
+              <option value="food_quality_low"> 🍔 Food ki quality kharab hai 🍔 </option>
+              <option value="potato_use_more"> 🥔 Allo jayada hai 🥔 </option>
+              <option value="No_taste"> 😝 Taste nahi hai khanne mai 😝 </option>
+              <option value="hygiene"> 🧼 hygiene maintain nahi hai 🧼 </option>
+            </select>
+          </div>
+          <div class="d-grid">
+            <button class="btn btn-primary">Submit</button>
+          </div>
+        </form>
+
+        <!-- 🔹 Logo at the bottom -->
+        <img src="{{ url_for('static', filename='images/sdf.jpeg') }}" alt="Logo" class="logo mt-4">
+
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
